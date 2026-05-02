@@ -1,0 +1,26 @@
+# Beispiel-Watchlist – Asset-Klassen: stock | crypto | metal
+items:
+  - symbol: AAPL
+    asset_class: stock
+    timeframe: 1d
+    strategy: ema_cross
+  - symbol: MSFT
+    asset_class: stock
+    timeframe: 1d
+    strategy: rsi_reversal
+  - symbol: BTC/USDT
+    asset_class: crypto
+    timeframe: 1h
+    strategy: ema_cross
+  - symbol: ETH/USDT
+    asset_class: crypto
+    timeframe: 1h
+    strategy: rsi_reversal
+  - symbol: XAU
+    asset_class: metal
+    timeframe: 1d
+    strategy: breakout
+  - symbol: XAG
+    asset_class: metal
+    timeframe: 1d
+    strategy: breakout

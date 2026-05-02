@@ -1,0 +1,45 @@
+# Strategiedefinitionen – jede Strategie liefert long/short/exit-Bedingungen
+# Bedingungen werden vom engine.py als sicherer Ausdruck über die zuletzt
+# berechneten Indikatorwerte ausgewertet (siehe signals/engine.py).
+
+strategies:
+  ema_cross:
+    description: "EMA(20) kreuzt EMA(50). Long bei Goldcross, Exit bei Deathcross."
+    indicators:
+      ema_fast: { kind: ema, length: 20 }
+      ema_slow: { kind: ema, length: 50 }
+      atr14:    { kind: atr, length: 14 }
+    rules:
+      long_entry: "ema_fast > ema_slow and ema_fast_prev <= ema_slow_prev"
+      long_exit:  "ema_fast < ema_slow"
+    risk:
+      stop_atr_mult: 2.0
+      take_atr_mult: 4.0
+      size_pct_nav: 1.0
+
+  rsi_reversal:
+    description: "RSI(14) < 30 long, RSI(14) > 70 exit."
+    indicators:
+      rsi14: { kind: rsi, length: 14 }
+      atr14: { kind: atr, length: 14 }
+    rules:
+      long_entry: "rsi14 < 30"
+      long_exit:  "rsi14 > 70"
+    risk:
+      stop_atr_mult: 1.5
+      take_atr_mult: 3.0
+      size_pct_nav: 1.0
+
+  breakout:
+    description: "Donchian-Breakout (20). Long bei Close > High[20]."
+    indicators:
+      donch_high: { kind: donchian_high, length: 20 }
+      donch_low:  { kind: donchian_low, length: 20 }
+      atr14:      { kind: atr, length: 14 }
+    rules:
+      long_entry: "close > donch_high_prev"
+      long_exit:  "close < donch_low_prev"
+    risk:
+      stop_atr_mult: 2.0
+      take_atr_mult: 5.0
+      size_pct_nav: 1.0
